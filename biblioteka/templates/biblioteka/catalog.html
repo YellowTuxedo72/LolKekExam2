@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог книг</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <header>
+      <h1>Каталог книг</h1>
+      <nav>
+        <ul>
+          <li><a href="{% url 'biblioteka:home' %}">Главная</a></li>
+          <li><a href="{% url 'biblioteka:catalog' %}">Каталог книг</a></li>
+        </ul>
+      </nav>
+    </header>
+<h1>Список договоров с клиентами</h1>
+    <main>
+      <section class="book-list">
+        <h2>Список книг:</h2>
+        <div>
+          {% for book in books %}
+          <div class="book-card">
+            <img src="{{ book.image.url }}" alt="Обложка книги" class="book-image"/>
+            <div class="book-info">
+              <h2 class="book-title">{{ book.name }}</h2>
+              {% for author in book.author.all %}
+              <p class="book-author">{{ author.first_name }} {{ author.last_name }}</p>
+              {% endfor %}
+              <p class="book-description">
+                {{ book.description }}
+              </p>
+            </div>
+          </div>
+          {% empty %}
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© Библиотека, 2023</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
